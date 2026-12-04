@@ -72,24 +72,19 @@
   },
   "presentation": {
     "status": "PASS",
-    "slide_count": 18,
+    "slide_count": 19,
     "within_20_slide_limit": true,
     "rubric_content_valid": true,
     "shape_bounds_valid": true,
     "shape_overlap_valid": true,
     "package_integrity_valid": true,
     "local_absolute_path_found": false,
-    "sha256": "4e65318f164e24dc3e8c684a6b33adfc681b5b69fda6d592cf132591b49ec15e"
+    "sha256": "02190155a57edb8414da6cd464c5d12ea794ef79a07b11b5009c0158adde88de"
   },
   "files": {
     "Phishing_URL_Detection_Final_Report.ipynb": 1426031,
     "Final_Report.pdf": 1647737,
-    "Presentation.pptx": 850498
+    "Presentation.pptx": 854795
   },
-  "preview_paths": [
-    "artifacts/final_delivery/validation/page_01.png",
-    "artifacts/final_delivery/validation/page_13.png",
-    "artifacts/final_delivery/validation/page_24.png",
-    "artifacts/final_delivery/validation/pdf_contact_sheet.png"
-  ]
+  "preview_paths": []
 }
