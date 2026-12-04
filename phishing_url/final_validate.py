@@ -355,7 +355,7 @@ def _presentation_checks(pptx_path: Path) -> dict:
     presentation = Presentation(str(pptx_path))
     validate_presentation(presentation)
     _require(len(presentation.slides) <= 20, "Presentation exceeds 20 slides.")
-    _require(len(presentation.slides) == 18, "Presentation must contain 18 slides.")
+    _require(len(presentation.slides) == 19, "Presentation must contain 19 slides.")
     text_parts = []
     for slide in presentation.slides:
         for shape in slide.shapes:
