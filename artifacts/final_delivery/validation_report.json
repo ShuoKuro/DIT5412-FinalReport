@@ -25,19 +25,21 @@
       "--ExecutePreprocessor.timeout=1200",
       "--ExecutePreprocessor.kernel_name=python3"
     ],
-    "total_execution_seconds": 41.971660125,
+    "total_execution_seconds": 33.619568958,
     "success": true,
     "error_output_count": 0,
     "stream_output_count": 0,
-    "markdown_english_word_count": 2710,
+    "markdown_english_word_count": 3477,
     "nbconvert_log": "artifacts/final_delivery/nbconvert.log"
   },
   "notebook": {
     "status": "PASS",
+    "code_cell_count": 12,
+    "max_code_line_length": 81,
     "error_output_count": 0,
     "stream_output_count": 0,
     "print_call_count": 0,
-    "markdown_english_word_count": 2710,
+    "markdown_english_word_count": 3477,
     "markdown_threshold_exceeded": true
   },
   "frozen_reference": {
@@ -61,29 +63,33 @@
   },
   "pdf": {
     "status": "PASS",
-    "page_count": 14,
+    "page_count": 24,
+    "python_code_cell_count": 12,
+    "numbered_table_caption_count": 17,
     "page_bounds_violations": 0,
     "blank_pages": 0,
     "forbidden_text_found": []
   },
   "presentation": {
     "status": "PASS",
-    "slide_count": 16,
+    "slide_count": 18,
     "within_20_slide_limit": true,
+    "rubric_content_valid": true,
     "shape_bounds_valid": true,
+    "shape_overlap_valid": true,
     "package_integrity_valid": true,
     "local_absolute_path_found": false,
-    "sha256": "8fdc45154e887352b03e14026a80fa385cf80fc6006f0aa54366be23daf80144"
+    "sha256": "4e65318f164e24dc3e8c684a6b33adfc681b5b69fda6d592cf132591b49ec15e"
   },
   "files": {
-    "Phishing_URL_Detection_Final_Report.ipynb": 1411837,
-    "Final_Report.pdf": 1625467,
-    "Presentation.pptx": 842567
+    "Phishing_URL_Detection_Final_Report.ipynb": 1426031,
+    "Final_Report.pdf": 1647737,
+    "Presentation.pptx": 850498
   },
   "preview_paths": [
     "artifacts/final_delivery/validation/page_01.png",
-    "artifacts/final_delivery/validation/page_08.png",
-    "artifacts/final_delivery/validation/page_14.png",
+    "artifacts/final_delivery/validation/page_13.png",
+    "artifacts/final_delivery/validation/page_24.png",
     "artifacts/final_delivery/validation/pdf_contact_sheet.png"
   ]
 }
