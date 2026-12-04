@@ -12,10 +12,10 @@
     "--ExecutePreprocessor.timeout=1200",
     "--ExecutePreprocessor.kernel_name=python3"
   ],
-  "total_execution_seconds": 41.971660125,
+  "total_execution_seconds": 33.619568958,
   "success": true,
   "error_output_count": 0,
   "stream_output_count": 0,
-  "markdown_english_word_count": 2710,
+  "markdown_english_word_count": 3477,
   "nbconvert_log": "artifacts/final_delivery/nbconvert.log"
 }

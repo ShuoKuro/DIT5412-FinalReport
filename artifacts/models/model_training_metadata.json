@@ -27,15 +27,15 @@
     {
       "feature_set": "full_features",
       "model": "linear_regression",
-      "fit_seconds": 0.09561679200000128,
-      "prediction_seconds": 0.0432774579999986,
+      "fit_seconds": 0.04609075000000118,
+      "prediction_seconds": 0.059463042000000854,
       "details": {}
     },
     {
       "feature_set": "full_features",
       "model": "logistic_regression",
-      "fit_seconds": 0.21920529199999805,
-      "prediction_seconds": 0.0002812919999968244,
+      "fit_seconds": 0.18506845799999994,
+      "prediction_seconds": 0.0005292499999995925,
       "details": {
         "iterations": [
           13
@@ -45,8 +45,8 @@
     {
       "feature_set": "full_features",
       "model": "nonlinear_svm_rbf",
-      "fit_seconds": 0.33235683299999863,
-      "prediction_seconds": 0.11473966600000551,
+      "fit_seconds": 0.3671174579999992,
+      "prediction_seconds": 0.11718454200000039,
       "details": {
         "probability_calibration": false,
         "score_type": "decision_function",
@@ -64,15 +64,15 @@
     {
       "feature_set": "url_only_features",
       "model": "linear_regression",
-      "fit_seconds": 0.00309750000000264,
-      "prediction_seconds": 0.0046028749999962315,
+      "fit_seconds": 0.003492292000000674,
+      "prediction_seconds": 0.006385957999999192,
       "details": {}
     },
     {
       "feature_set": "url_only_features",
       "model": "logistic_regression",
-      "fit_seconds": 0.12647399999999465,
-      "prediction_seconds": 0.00476495899999918,
+      "fit_seconds": 0.12935866599999812,
+      "prediction_seconds": 0.0040497919999999965,
       "details": {
         "iterations": [
           13
@@ -82,8 +82,8 @@
     {
       "feature_set": "url_only_features",
       "model": "nonlinear_svm_rbf",
-      "fit_seconds": 0.21446983299999545,
-      "prediction_seconds": 0.055014499999998634,
+      "fit_seconds": 0.20772712500000168,
+      "prediction_seconds": 0.05140837499999762,
       "details": {
         "probability_calibration": false,
         "score_type": "decision_function",
