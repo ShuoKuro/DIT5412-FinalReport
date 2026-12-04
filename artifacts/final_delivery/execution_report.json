@@ -1,0 +1,21 @@
+{
+  "notebook": "Phishing_URL_Detection_Final_Report.ipynb",
+  "command": [
+    "/Users/shuokuro/Documents/Github/DIT5412-FinalReport/.venv/bin/python",
+    "-m",
+    "nbconvert",
+    "--to",
+    "notebook",
+    "--execute",
+    "--inplace",
+    "/Users/shuokuro/Documents/Github/DIT5412-FinalReport/Phishing_URL_Detection_Final_Report.ipynb",
+    "--ExecutePreprocessor.timeout=1200",
+    "--ExecutePreprocessor.kernel_name=python3"
+  ],
+  "total_execution_seconds": 41.971660125,
+  "success": true,
+  "error_output_count": 0,
+  "stream_output_count": 0,
+  "markdown_english_word_count": 2710,
+  "nbconvert_log": "artifacts/final_delivery/nbconvert.log"
+}

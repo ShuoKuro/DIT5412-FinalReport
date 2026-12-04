@@ -1,0 +1,102 @@
+{
+  "random_seed": 42,
+  "dataset_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "label_column": "is_phishing",
+  "raw_label_column": "label",
+  "positive_class": "is_phishing = 1 (raw label = 0); legitimate = 0",
+  "model_parameters": {
+    "linear_regression": {
+      "threshold": 0.5
+    },
+    "logistic_regression": {
+      "solver": "lbfgs",
+      "C": 1.0,
+      "max_iter": 2000,
+      "threshold": 0.5
+    },
+    "nonlinear_svm_rbf": {
+      "kernel": "rbf",
+      "C": 1.0,
+      "gamma": "scale",
+      "probability": false,
+      "cache_size_mb": 1024,
+      "max_iter": -1
+    }
+  },
+  "runs": [
+    {
+      "feature_set": "full_features",
+      "model": "linear_regression",
+      "fit_seconds": 0.09561679200000128,
+      "prediction_seconds": 0.0432774579999986,
+      "details": {}
+    },
+    {
+      "feature_set": "full_features",
+      "model": "logistic_regression",
+      "fit_seconds": 0.21920529199999805,
+      "prediction_seconds": 0.0002812919999968244,
+      "details": {
+        "iterations": [
+          13
+        ]
+      }
+    },
+    {
+      "feature_set": "full_features",
+      "model": "nonlinear_svm_rbf",
+      "fit_seconds": 0.33235683299999863,
+      "prediction_seconds": 0.11473966600000551,
+      "details": {
+        "probability_calibration": false,
+        "score_type": "decision_function",
+        "support_vectors_per_class": [
+          332,
+          264
+        ],
+        "total_support_vectors": 596,
+        "cache_size_mb": 1024.0,
+        "C": 1.0,
+        "gamma": "scale",
+        "max_iter": -1
+      }
+    },
+    {
+      "feature_set": "url_only_features",
+      "model": "linear_regression",
+      "fit_seconds": 0.00309750000000264,
+      "prediction_seconds": 0.0046028749999962315,
+      "details": {}
+    },
+    {
+      "feature_set": "url_only_features",
+      "model": "logistic_regression",
+      "fit_seconds": 0.12647399999999465,
+      "prediction_seconds": 0.00476495899999918,
+      "details": {
+        "iterations": [
+          13
+        ]
+      }
+    },
+    {
+      "feature_set": "url_only_features",
+      "model": "nonlinear_svm_rbf",
+      "fit_seconds": 0.21446983299999545,
+      "prediction_seconds": 0.055014499999998634,
+      "details": {
+        "probability_calibration": false,
+        "score_type": "decision_function",
+        "support_vectors_per_class": [
+          109,
+          215
+        ],
+        "total_support_vectors": 324,
+        "cache_size_mb": 1024.0,
+        "C": 1.0,
+        "gamma": "scale",
+        "max_iter": -1
+      }
+    }
+  ]
+}

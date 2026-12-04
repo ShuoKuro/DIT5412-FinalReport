@@ -1,0 +1,260 @@
+{
+  "dataset_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "train_sha256": "bef5053419aa1adf3653e1d9c7329340e23bc3971fef9b4058563800ee0bf01d",
+  "test_sha256": "f7d2dde8a68787ec53e570ac9085c897dfef874d636d1344c83615b11db75832",
+  "split_indices_sha256": "60270c954a7bcdee1a89780de3fc0720fd855bfce21e218e041ae4b63a1780f5",
+  "audit": {
+    "shape": {
+      "rows": 235795,
+      "columns": 56
+    },
+    "total_missing_cells": 0,
+    "fully_duplicate_rows": 0,
+    "label_distribution": [
+      {
+        "label": "0",
+        "class_name": "Legitimate",
+        "count": 134850,
+        "percentage": 57.189507835195826
+      },
+      {
+        "label": "1",
+        "class_name": "Phishing",
+        "count": 100945,
+        "percentage": 42.810492164804174
+      }
+    ],
+    "raw_label_distribution": [
+      {
+        "label": "0",
+        "class_name": "Phishing",
+        "count": 100945,
+        "percentage": 42.810492164804174
+      },
+      {
+        "label": "1",
+        "class_name": "Legitimate",
+        "count": 134850,
+        "percentage": 57.189507835195826
+      }
+    ],
+    "label_semantics": {
+      "raw_label": {
+        "0": "Phishing",
+        "1": "Legitimate"
+      },
+      "is_phishing": {
+        "0": "Legitimate",
+        "1": "Phishing"
+      },
+      "transformation": "is_phishing = 1 - raw label; positive class 1 = Phishing"
+    }
+  },
+  "feature_counts": {
+    "full_features": 50,
+    "url_only_features": 22
+  },
+  "split": {
+    "sample_rows": 30000,
+    "train_rows": 24000,
+    "test_rows": 6000,
+    "random_seed": 42
+  },
+  "kmeans": {
+    "selection": {
+      "elbow_k": 3,
+      "silhouette_best_k": 2,
+      "recommended_k": 3,
+      "selected_k": 3,
+      "selected_k_was_overridden": false,
+      "rule": "Among candidates within 0.02 absolute Silhouette of the best score, choose the k closest to the Elbow; break ties with the smaller k."
+    },
+    "metrics": [
+      {
+        "k": 2,
+        "inertia_sse": 1018503.495195833,
+        "silhouette": 0.2018210774513334,
+        "elbow_distance": 0.0
+      },
+      {
+        "k": 3,
+        "inertia_sse": 898251.8030836952,
+        "silhouette": 0.2018210774513334,
+        "elbow_distance": 0.1722192357015321
+      },
+      {
+        "k": 4,
+        "inertia_sse": 855583.1913394977,
+        "silhouette": 0.1209349363100825,
+        "elbow_distance": 0.1572930590213708
+      },
+      {
+        "k": 5,
+        "inertia_sse": 823766.4026187903,
+        "silhouette": 0.1033966062432183,
+        "elbow_distance": 0.116190183952943
+      },
+      {
+        "k": 6,
+        "inertia_sse": 788633.3314031783,
+        "silhouette": 0.132145153597553,
+        "elbow_distance": 0.0830868243992352
+      },
+      {
+        "k": 7,
+        "inertia_sse": 752755.3715074925,
+        "silhouette": 0.116621082602138,
+        "elbow_distance": 0.0517802805758354
+      },
+      {
+        "k": 8,
+        "inertia_sse": 725365.0124761902,
+        "silhouette": 0.1124023464531219,
+        "elbow_distance": 0.0
+      }
+    ],
+    "cluster_risk_rates": [
+      {
+        "cluster": 0,
+        "train_count": 13642,
+        "train_phishing_rate": 0.0074036065093094,
+        "test_count": 3413,
+        "test_phishing_rate": 0.0073249340755933,
+        "sample_count": 17055,
+        "sample_phishing_rate": 0.0073878627968337
+      },
+      {
+        "cluster": 1,
+        "train_count": 2,
+        "train_phishing_rate": 1.0,
+        "test_count": 1,
+        "test_phishing_rate": 1.0,
+        "sample_count": 3,
+        "sample_phishing_rate": 1.0
+      },
+      {
+        "cluster": 2,
+        "train_count": 10356,
+        "train_phishing_rate": 0.9821359598300502,
+        "test_count": 2586,
+        "test_phishing_rate": 0.9833720030935807,
+        "sample_count": 12942,
+        "sample_phishing_rate": 0.9823829392675012
+      }
+    ]
+  },
+  "models": {
+    "comparison": [
+      {
+        "feature_set": "full_features",
+        "model": "linear_regression",
+        "feature_count": 50,
+        "accuracy": 0.9985,
+        "precision": 1.0,
+        "recall": 0.9964966913195796,
+        "f1": 0.9982452719828426,
+        "roc_auc": 0.9995883932804636,
+        "tn": 3431,
+        "fp": 0,
+        "fn": 9,
+        "tp": 2560
+      },
+      {
+        "feature_set": "full_features",
+        "model": "logistic_regression",
+        "feature_count": 50,
+        "accuracy": 0.9995,
+        "precision": 1.0,
+        "recall": 0.99883223043986,
+        "f1": 0.9994157740993184,
+        "roc_auc": 0.9999998865472106,
+        "tn": 3431,
+        "fp": 0,
+        "fn": 3,
+        "tp": 2566
+      },
+      {
+        "feature_set": "full_features",
+        "model": "nonlinear_svm_rbf",
+        "feature_count": 50,
+        "accuracy": 0.9993333333333332,
+        "precision": 1.0,
+        "recall": 0.9984429739198132,
+        "f1": 0.9992208804051422,
+        "roc_auc": 0.99999841166095,
+        "tn": 3431,
+        "fp": 0,
+        "fn": 4,
+        "tp": 2565
+      },
+      {
+        "feature_set": "url_only_features",
+        "model": "linear_regression",
+        "feature_count": 22,
+        "accuracy": 0.9933333333333332,
+        "precision": 1.0,
+        "recall": 0.9844297391981316,
+        "f1": 0.9921537857983524,
+        "roc_auc": 0.999221260054328,
+        "tn": 3431,
+        "fp": 0,
+        "fn": 40,
+        "tp": 2529
+      },
+      {
+        "feature_set": "url_only_features",
+        "model": "logistic_regression",
+        "feature_count": 22,
+        "accuracy": 0.9993333333333332,
+        "precision": 1.0,
+        "recall": 0.9984429739198132,
+        "f1": 0.9992208804051422,
+        "roc_auc": 0.999999659641632,
+        "tn": 3431,
+        "fp": 0,
+        "fn": 4,
+        "tp": 2565
+      },
+      {
+        "feature_set": "url_only_features",
+        "model": "nonlinear_svm_rbf",
+        "feature_count": 22,
+        "accuracy": 0.9996666666666668,
+        "precision": 1.0,
+        "recall": 0.9992214869599064,
+        "f1": 0.9996105919003117,
+        "roc_auc": 1.0,
+        "tn": 3431,
+        "fp": 0,
+        "fn": 2,
+        "tp": 2567
+      }
+    ],
+    "linear_diagnostics": [
+      {
+        "feature_set": "full_features",
+        "test_rows": 6000,
+        "below_0_count": 1528,
+        "below_0_percentage": 25.466666666666665,
+        "above_1_count": 888,
+        "above_1_percentage": 14.8,
+        "outside_0_1_count": 2416,
+        "outside_0_1_percentage": 40.266666666666666,
+        "prediction_min": -0.5590665466812949,
+        "prediction_max": 1.8369274994651792
+      },
+      {
+        "feature_set": "url_only_features",
+        "test_rows": 6000,
+        "below_0_count": 270,
+        "below_0_percentage": 4.5,
+        "above_1_count": 858,
+        "above_1_percentage": 14.3,
+        "outside_0_1_count": 1128,
+        "outside_0_1_percentage": 18.8,
+        "prediction_min": -2.5925097793279717,
+        "prediction_max": 2.3007733938848607
+      }
+    ]
+  }
+}

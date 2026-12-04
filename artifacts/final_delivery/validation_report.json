@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "checks": {
+    "frozen_hashes": "PASS",
+    "feature_sets_and_labels": "PASS",
+    "frozen_model_and_kmeans_metrics": "PASS",
+    "train_only_eda": "PASS",
+    "notebook_execution": "PASS",
+    "notebook_zero_errors_streams_and_prints": "PASS",
+    "markdown_word_count": "PASS",
+    "pdf_content_and_layout": "PASS",
+    "presentation_integrity": "PASS"
+  },
+  "notebook_execution": {
+    "notebook": "Phishing_URL_Detection_Final_Report.ipynb",
+    "command": [
+      "/Users/shuokuro/Documents/Github/DIT5412-FinalReport/.venv/bin/python",
+      "-m",
+      "nbconvert",
+      "--to",
+      "notebook",
+      "--execute",
+      "--inplace",
+      "/Users/shuokuro/Documents/Github/DIT5412-FinalReport/Phishing_URL_Detection_Final_Report.ipynb",
+      "--ExecutePreprocessor.timeout=1200",
+      "--ExecutePreprocessor.kernel_name=python3"
+    ],
+    "total_execution_seconds": 41.971660125,
+    "success": true,
+    "error_output_count": 0,
+    "stream_output_count": 0,
+    "markdown_english_word_count": 2710,
+    "nbconvert_log": "artifacts/final_delivery/nbconvert.log"
+  },
+  "notebook": {
+    "status": "PASS",
+    "error_output_count": 0,
+    "stream_output_count": 0,
+    "print_call_count": 0,
+    "markdown_english_word_count": 2710,
+    "markdown_threshold_exceeded": true
+  },
+  "frozen_reference": {
+    "status": "PASS",
+    "hashes": {
+      "dataset_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+      "train_sha256": "bef5053419aa1adf3653e1d9c7329340e23bc3971fef9b4058563800ee0bf01d",
+      "test_sha256": "f7d2dde8a68787ec53e570ac9085c897dfef874d636d1344c83615b11db75832",
+      "split_indices_sha256": "60270c954a7bcdee1a89780de3fc0720fd855bfce21e218e041ae4b63a1780f5"
+    },
+    "full_feature_count": 50,
+    "url_only_feature_count": 22,
+    "url_title_match_excluded": true,
+    "raw_target_consistency_valid": true,
+    "train_test_source_overlap": 0,
+    "model_comparison_matches": true,
+    "linear_diagnostics_match": true,
+    "kmeans_metrics_match": true,
+    "cluster_risk_rates_match": true,
+    "train_only_eda_valid": true
+  },
+  "pdf": {
+    "status": "PASS",
+    "page_count": 14,
+    "page_bounds_violations": 0,
+    "blank_pages": 0,
+    "forbidden_text_found": []
+  },
+  "presentation": {
+    "status": "PASS",
+    "slide_count": 16,
+    "within_20_slide_limit": true,
+    "shape_bounds_valid": true,
+    "package_integrity_valid": true,
+    "local_absolute_path_found": false,
+    "sha256": "8fdc45154e887352b03e14026a80fa385cf80fc6006f0aa54366be23daf80144"
+  },
+  "files": {
+    "Phishing_URL_Detection_Final_Report.ipynb": 1411837,
+    "Final_Report.pdf": 1625467,
+    "Presentation.pptx": 842567
+  },
+  "preview_paths": [
+    "artifacts/final_delivery/validation/page_01.png",
+    "artifacts/final_delivery/validation/page_08.png",
+    "artifacts/final_delivery/validation/page_14.png",
+    "artifacts/final_delivery/validation/pdf_contact_sheet.png"
+  ]
+}

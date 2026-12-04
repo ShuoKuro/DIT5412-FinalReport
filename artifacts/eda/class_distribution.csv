@@ -1,0 +1,9 @@
+scope,label,class_name,count,percentage
+full_dataset_audit,0,Legitimate,134850,57.189507835195826
+full_dataset_audit,1,Phishing,100945,42.810492164804174
+modeling_sample,0,Legitimate,17157,57.19
+modeling_sample,1,Phishing,12843,42.809999999999995
+train,0,Legitimate,13726,57.19166666666666
+train,1,Phishing,10274,42.80833333333333
+test,0,Legitimate,3431,57.18333333333333
+test,1,Phishing,2569,42.81666666666666

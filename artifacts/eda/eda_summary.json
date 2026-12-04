@@ -1,0 +1,242 @@
+{
+  "full_dataset_audit": {
+    "dataset_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "shape": {
+      "rows": 235795,
+      "columns": 56
+    },
+    "total_missing_cells": 0,
+    "rows_with_missing": 0,
+    "fully_duplicate_rows": 0
+  },
+  "modeling_sample_rows": 30000,
+  "train_rows": 24000,
+  "test_rows": 6000,
+  "feature_count": 50,
+  "key_features": [
+    "URLSimilarityIndex",
+    "HasSocialNet",
+    "HasCopyrightInfo",
+    "HasDescription",
+    "HasSubmitButton",
+    "IsHTTPS"
+  ],
+  "feature_ranking_scope": "train only",
+  "plot_scope": "train only",
+  "plot_notes": "Histograms use finite, unscaled values. Boxplots hide outliers for readability; the numeric tables retain all extreme-value diagnostics.",
+  "correlation_method": "Pearson on train, pairwise complete finite values",
+  "high_correlation_threshold": 0.85,
+  "high_correlation_pair_count": 13,
+  "top_train_class_effects": [
+    {
+      "feature": "URLSimilarityIndex",
+      "legitimate_count": 13726,
+      "phishing_count": 10274,
+      "legitimate_mean": 100.0,
+      "phishing_mean": 49.78716142343294,
+      "legitimate_median": 100.0,
+      "phishing_median": 51.57518797,
+      "mean_difference_phishing_minus_legitimate": -50.21283857656706,
+      "cohens_d": -3.112535245616112,
+      "abs_cohens_d": 3.112535245616112,
+      "risk_direction": "lower_in_phishing"
+    },
+    {
+      "feature": "HasSocialNet",
+      "legitimate_count": 13726,
+      "phishing_count": 10274,
+      "legitimate_mean": 0.7987760454611685,
+      "phishing_mean": 0.005742651352929726,
+      "legitimate_median": 1.0,
+      "phishing_median": 0.0,
+      "mean_difference_phishing_minus_legitimate": -0.7930333941082388,
+      "cohens_d": -2.7488958937846983,
+      "abs_cohens_d": 2.7488958937846983,
+      "risk_direction": "lower_in_phishing"
+    },
+    {
+      "feature": "HasCopyrightInfo",
+      "legitimate_count": 13726,
+      "phishing_count": 10274,
+      "legitimate_mean": 0.808611394433921,
+      "phishing_mean": 0.055577185127506326,
+      "legitimate_median": 1.0,
+      "phishing_median": 0.0,
+      "mean_difference_phishing_minus_legitimate": -0.7530342093064147,
+      "cohens_d": -2.3392036020410045,
+      "abs_cohens_d": 2.3392036020410045,
+      "risk_direction": "lower_in_phishing"
+    },
+    {
+      "feature": "HasDescription",
+      "legitimate_count": 13726,
+      "phishing_count": 10274,
+      "legitimate_mean": 0.7403467871193355,
+      "phishing_mean": 0.040587891765621956,
+      "legitimate_median": 1.0,
+      "phishing_median": 0.0,
+      "mean_difference_phishing_minus_legitimate": -0.6997588953537136,
+      "cohens_d": -2.058151193328226,
+      "abs_cohens_d": 2.058151193328226,
+      "risk_direction": "lower_in_phishing"
+    },
+    {
+      "feature": "HasSubmitButton",
+      "legitimate_count": 13726,
+      "phishing_count": 10274,
+      "legitimate_mean": 0.660206906600612,
+      "phishing_mean": 0.08370644344948414,
+      "legitimate_median": 1.0,
+      "phishing_median": 0.0,
+      "mean_difference_phishing_minus_legitimate": -0.5765004631511279,
+      "cohens_d": -1.4859018573961282,
+      "abs_cohens_d": 1.4859018573961282,
+      "risk_direction": "lower_in_phishing"
+    },
+    {
+      "feature": "IsHTTPS",
+      "legitimate_count": 13726,
+      "phishing_count": 10274,
+      "legitimate_mean": 1.0,
+      "phishing_mean": 0.48364804360521707,
+      "legitimate_median": 1.0,
+      "phishing_median": 0.0,
+      "mean_difference_phishing_minus_legitimate": -0.5163519563947829,
+      "cohens_d": -1.4611744075375623,
+      "abs_cohens_d": 1.4611744075375623,
+      "risk_direction": "lower_in_phishing"
+    },
+    {
+      "feature": "DomainTitleMatchScore",
+      "legitimate_count": 13726,
+      "phishing_count": 10274,
+      "legitimate_mean": 75.17519065265118,
+      "phishing_mean": 16.897463847159916,
+      "legitimate_median": 100.0,
+      "phishing_median": 0.0,
+      "mean_difference_phishing_minus_legitimate": -58.27772680549127,
+      "cohens_d": -1.4551562230764425,
+      "abs_cohens_d": 1.4551562230764425,
+      "risk_direction": "lower_in_phishing"
+    },
+    {
+      "feature": "NoOfJS",
+      "legitimate_count": 13726,
+      "phishing_count": 10274,
+      "legitimate_mean": 17.676380591578027,
+      "phishing_mean": 0.9160988904029589,
+      "legitimate_median": 13.0,
+      "phishing_median": 0.0,
+      "mean_difference_phishing_minus_legitimate": -16.760281701175067,
+      "cohens_d": -1.3723687806205715,
+      "abs_cohens_d": 1.3723687806205715,
+      "risk_direction": "lower_in_phishing"
+    },
+    {
+      "feature": "IsResponsive",
+      "legitimate_count": 13726,
+      "phishing_count": 10274,
+      "legitimate_mean": 0.852688328719219,
+      "phishing_mean": 0.3133151644928947,
+      "legitimate_median": 1.0,
+      "phishing_median": 0.0,
+      "mean_difference_phishing_minus_legitimate": -0.5393731642263242,
+      "cohens_d": -1.3066552944049954,
+      "abs_cohens_d": 1.3066552944049954,
+      "risk_direction": "lower_in_phishing"
+    },
+    {
+      "feature": "URLTitleMatchScore",
+      "legitimate_count": 13726,
+      "phishing_count": 10274,
+      "legitimate_mean": 75.17519065265118,
+      "phishing_mean": 21.4090502520181,
+      "legitimate_median": 100.0,
+      "phishing_median": 0.0,
+      "mean_difference_phishing_minus_legitimate": -53.76614040063308,
+      "cohens_d": -1.2891490926465248,
+      "abs_cohens_d": 1.2891490926465248,
+      "risk_direction": "lower_in_phishing"
+    }
+  ],
+  "top_high_correlation_pairs": [
+    {
+      "feature_1": "DomainTitleMatchScore",
+      "feature_2": "URLTitleMatchScore",
+      "pearson_correlation": 0.9621785456076617,
+      "abs_correlation": 0.9621785456076617
+    },
+    {
+      "feature_1": "NoOfObfuscatedChar",
+      "feature_2": "NoOfAmpersandInURL",
+      "pearson_correlation": 0.9323927925963157,
+      "abs_correlation": 0.9323927925963157
+    },
+    {
+      "feature_1": "URLLength",
+      "feature_2": "NoOfLettersInURL",
+      "pearson_correlation": 0.9304471063795065,
+      "abs_correlation": 0.9304471063795065
+    },
+    {
+      "feature_1": "NoOfDegitsInURL",
+      "feature_2": "NoOfEqualsInURL",
+      "pearson_correlation": 0.9220912036050662,
+      "abs_correlation": 0.9220912036050662
+    },
+    {
+      "feature_1": "URLLength",
+      "feature_2": "NoOfDegitsInURL",
+      "pearson_correlation": 0.916402737749357,
+      "abs_correlation": 0.916402737749357
+    },
+    {
+      "feature_1": "URLLength",
+      "feature_2": "NoOfOtherSpecialCharsInURL",
+      "pearson_correlation": 0.91303417310369,
+      "abs_correlation": 0.91303417310369
+    },
+    {
+      "feature_1": "NoOfEqualsInURL",
+      "feature_2": "NoOfOtherSpecialCharsInURL",
+      "pearson_correlation": 0.9049622309136335,
+      "abs_correlation": 0.9049622309136335
+    },
+    {
+      "feature_1": "NoOfObfuscatedChar",
+      "feature_2": "NoOfEqualsInURL",
+      "pearson_correlation": 0.9032834966995626,
+      "abs_correlation": 0.9032834966995626
+    },
+    {
+      "feature_1": "NoOfDegitsInURL",
+      "feature_2": "NoOfOtherSpecialCharsInURL",
+      "pearson_correlation": 0.8875523588881812,
+      "abs_correlation": 0.8875523588881812
+    },
+    {
+      "feature_1": "NoOfEqualsInURL",
+      "feature_2": "NoOfAmpersandInURL",
+      "pearson_correlation": 0.8870246644172399,
+      "abs_correlation": 0.8870246644172399
+    },
+    {
+      "feature_1": "NoOfObfuscatedChar",
+      "feature_2": "NoOfDegitsInURL",
+      "pearson_correlation": 0.876940147734001,
+      "abs_correlation": 0.876940147734001
+    },
+    {
+      "feature_1": "NoOfDegitsInURL",
+      "feature_2": "NoOfAmpersandInURL",
+      "pearson_correlation": 0.8571841234526151,
+      "abs_correlation": 0.8571841234526151
+    },
+    {
+      "feature_1": "URLLength",
+      "feature_2": "NoOfEqualsInURL",
+      "pearson_correlation": 0.8538523838013027,
+      "abs_correlation": 0.8538523838013027
+    }
+  ]
+}
