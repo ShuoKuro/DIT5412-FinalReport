@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import io
+import textwrap
 from pathlib import Path
 from typing import Union
 from xml.sax.saxutils import escape
@@ -32,6 +33,69 @@ from reportlab.platypus import (
 NAVY = colors.HexColor("#17365D")
 BLUE = colors.HexColor("#287D8E")
 LIGHT = colors.HexColor("#F3F6F9")
+CODE_BACKGROUND = colors.HexColor("#F6F8FA")
+CODE_BORDER = colors.HexColor("#D8E1E8")
+
+
+def _wrap_code_source(source: str, width: int = 88) -> str:
+    wrapped_lines = []
+    for line in source.expandtabs(4).splitlines():
+        if len(line) <= width:
+            wrapped_lines.append(line)
+            continue
+        indentation = line[: len(line) - len(line.lstrip())]
+        wrapped_lines.extend(
+            textwrap.wrap(
+                line,
+                width=width,
+                subsequent_indent=indentation + "    ",
+                break_long_words=True,
+                break_on_hyphens=False,
+            )
+        )
+    return "\n".join(wrapped_lines)
+
+
+class CodeBlock(Preformatted):
+    def __init__(self, source: str, style: ParagraphStyle):
+        super().__init__(_wrap_code_source(source), style)
+        self.padding = 6
+
+    def wrap(self, available_width: float, available_height: float):
+        self.width = available_width
+        self.height = self.style.leading * len(self.lines) + 2 * self.padding
+        return self.width, self.height
+
+    def split(self, available_width: float, available_height: float):
+        lines_that_fit = int(
+            (available_height - 2 * self.padding) // self.style.leading
+        )
+        if lines_that_fit <= 0:
+            return []
+        first = "\n".join(self.lines[:lines_that_fit])
+        second = "\n".join(self.lines[lines_that_fit:])
+        return [CodeBlock(first, self.style), CodeBlock(second, self.style)]
+
+    def draw(self):
+        canvas = self.canv
+        canvas.saveState()
+        canvas.setFillColor(CODE_BACKGROUND)
+        canvas.setStrokeColor(CODE_BORDER)
+        canvas.setLineWidth(0.45)
+        canvas.rect(0, 0, self.width, self.height, stroke=1, fill=1)
+        canvas.setStrokeColor(BLUE)
+        canvas.setLineWidth(1.6)
+        canvas.line(0, 0, 0, self.height)
+        canvas.setFillColor(self.style.textColor)
+        text = canvas.beginText(
+            self.padding + 2,
+            self.height - self.padding - self.style.fontSize,
+        )
+        text.setFont(self.style.fontName, self.style.fontSize, self.style.leading)
+        for line in self.lines:
+            text.textLine(line)
+        canvas.drawText(text)
+        canvas.restoreState()
 
 
 def _styles() -> dict:
@@ -92,12 +156,22 @@ def _styles() -> dict:
             "ReportCode",
             parent=base["Code"],
             fontName="Courier",
-            fontSize=7.2,
+            fontSize=7,
             leading=9,
-            backColor=LIGHT,
-            borderPadding=5,
-            spaceBefore=4,
-            spaceAfter=8,
+            textColor=colors.HexColor("#24292F"),
+            spaceBefore=3,
+            spaceAfter=9,
+        ),
+        "code_header": ParagraphStyle(
+            "ReportCodeHeader",
+            parent=base["BodyText"],
+            fontName="Helvetica-Bold",
+            fontSize=8,
+            leading=10,
+            textColor=BLUE,
+            spaceBefore=8,
+            spaceAfter=3,
+            keepWithNext=True,
         ),
         "table": ParagraphStyle(
             "ReportTable",
@@ -245,7 +319,7 @@ def _output_flowables(output: dict, available_width: float, styles: dict) -> lis
     if "text/html" in data and "<table" in data["text/html"]:
         return _table_flowables(data["text/html"], available_width, styles)
     if output.get("output_type") == "stream":
-        return [Preformatted(output.get("text", ""), styles["code"])]
+        return []
     if "text/plain" in data:
         return [Preformatted(data["text/plain"], styles["code"])]
     return []
@@ -281,10 +355,19 @@ def export_notebook_pdf(
     )
     styles = _styles()
     flowables = []
+    code_cell_number = 0
     for cell in notebook.cells:
         if cell.cell_type == "markdown":
             flowables.extend(_markdown_flowables(cell.source, styles))
         elif cell.cell_type == "code":
+            code_cell_number += 1
+            flowables.append(
+                Paragraph(
+                    "Python Code Cell {}".format(code_cell_number),
+                    styles["code_header"],
+                )
+            )
+            flowables.append(CodeBlock(cell.source, styles["code"]))
             for output in cell.get("outputs", []):
                 flowables.extend(_output_flowables(output, document.width, styles))
     if not flowables:

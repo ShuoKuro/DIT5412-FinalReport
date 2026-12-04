@@ -70,6 +70,14 @@ def _pdf_checks(pdf_path: Path) -> dict:
     normalized_text = " ".join(full_text.split())
     for required_text in (
         "Course: DIT5412",
+        "Data Science",
+        "December 2026",
+        "UCI Machine Learning Repository",
+        "PhiUSIIL Phishing URL Dataset",
+        "Python Code Cell",
+        "run_pipeline",
+        "run_stage2_pipeline",
+        "run_supervised_pipeline",
         "Fok Ho Yin",
         "Yeung Chun kit",
         "Chu Lok Hang",
@@ -79,6 +87,17 @@ def _pdf_checks(pdf_path: Path) -> dict:
             required_text in normalized_text,
             "PDF is missing course/group information: " + required_text,
         )
+    code_cell_count = full_text.count("Python Code Cell")
+    _require(code_cell_count == 12, "PDF does not contain all 12 Python code cells.")
+    missing_captions = [
+        "Table {}.".format(number)
+        for number in range(1, 18)
+        if "Table {}.".format(number) not in normalized_text
+    ]
+    _require(
+        not missing_captions,
+        "PDF is missing numbered table captions: {}".format(missing_captions),
+    )
     _require(
         not bounds_violations,
         "PDF content exceeds page bounds: {}".format(bounds_violations[:3]),
@@ -87,6 +106,8 @@ def _pdf_checks(pdf_path: Path) -> dict:
     return {
         "status": "PASS",
         "page_count": page_count,
+        "python_code_cell_count": code_cell_count,
+        "numbered_table_caption_count": 17,
         "page_bounds_violations": 0,
         "blank_pages": 0,
         "forbidden_text_found": [],
@@ -299,10 +320,29 @@ def _notebook_checks(notebook_path: Path) -> dict:
             print_calls.append(index)
     _require(not print_calls, "Notebook code cells contain print calls: {}".format(print_calls))
     _require("/Users/" not in json.dumps(notebook), "Notebook contains a local absolute path.")
+    for index, cell in enumerate(notebook.cells):
+        if cell.cell_type != "code":
+            continue
+        _require(index > 0, "The first Notebook cell cannot be unexplained code.")
+        _require(
+            notebook.cells[index - 1].cell_type == "markdown",
+            "Code cell {} has no immediately preceding Markdown explanation.".format(index),
+        )
+        longest_line = max(
+            (len(line) for line in cell.source.splitlines()), default=0
+        )
+        _require(
+            longest_line <= 88,
+            "Notebook code cell {} exceeds the 88-character line limit.".format(index),
+        )
     word_count = count_notebook_markdown_words(notebook_path)
     _require(word_count > 1000, "Markdown threshold failed.")
     return {
         "status": "PASS",
+        "code_cell_count": len(code_cells),
+        "max_code_line_length": max(
+            len(line) for cell in code_cells for line in cell.source.splitlines()
+        ),
         "error_output_count": 0,
         "stream_output_count": 0,
         "print_call_count": 0,
@@ -315,6 +355,33 @@ def _presentation_checks(pptx_path: Path) -> dict:
     presentation = Presentation(str(pptx_path))
     validate_presentation(presentation)
     _require(len(presentation.slides) <= 20, "Presentation exceeds 20 slides.")
+    _require(len(presentation.slides) == 18, "Presentation must contain 18 slides.")
+    text_parts = []
+    for slide in presentation.slides:
+        for shape in slide.shapes:
+            if shape.has_text_frame:
+                text_parts.append(shape.text)
+            if shape.has_table:
+                for row in shape.table.rows:
+                    text_parts.extend(cell.text for cell in row.cells)
+    normalized_text = " ".join(" ".join(text_parts).split())
+    for required_text in (
+        "DIT5412",
+        "Data Science",
+        "2026",
+        "UCI",
+        "PhiUSIIL",
+        "K-means",
+        "Linear Regression",
+        "Logistic Regression",
+        "RBF SVM",
+        "December 6, 2026",
+        "Prasad & Chandra, 2023",
+    ):
+        _require(
+            required_text in normalized_text,
+            "Presentation is missing rubric content: " + required_text,
+        )
     with ZipFile(pptx_path) as package:
         corrupt_member = package.testzip()
         local_path_member = next(
@@ -327,7 +394,9 @@ def _presentation_checks(pptx_path: Path) -> dict:
         "status": "PASS",
         "slide_count": len(presentation.slides),
         "within_20_slide_limit": True,
+        "rubric_content_valid": True,
         "shape_bounds_valid": True,
+        "shape_overlap_valid": True,
         "package_integrity_valid": True,
         "local_absolute_path_found": False,
         "sha256": sha256_file(pptx_path),
@@ -386,7 +455,7 @@ def validate_final_delivery(project_root: Union[str, Path] = ".", render_preview
 
 def build_complete_delivery(
     project_root: Union[str, Path] = ".",
-    rebuild_presentation: bool = False,
+    rebuild_presentation: bool = True,
 ) -> dict:
     from .final_notebook import build_notebook
     from .final_reference import REFERENCE_RELATIVE

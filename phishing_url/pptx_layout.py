@@ -168,11 +168,27 @@ def add_process_boxes(slide, steps: list, x: float, y: float, total_width: float
 def validate_presentation(presentation: Presentation) -> None:
     if len(presentation.slides) > 20:
         raise ValueError("Presentation exceeds 20 slides.")
+    tolerance = 1000
     for slide_index, slide in enumerate(presentation.slides, start=1):
-        for shape in slide.shapes:
+        shapes = list(slide.shapes)
+        for shape in shapes:
             if shape.left < 0 or shape.top < 0:
                 raise ValueError("Negative shape position on slide {}".format(slide_index))
-            if shape.left + shape.width > presentation.slide_width + 1000:
+            if shape.left + shape.width > presentation.slide_width + tolerance:
                 raise ValueError("Shape exceeds slide width on slide {}".format(slide_index))
-            if shape.top + shape.height > presentation.slide_height + 1000:
+            if shape.top + shape.height > presentation.slide_height + tolerance:
                 raise ValueError("Shape exceeds slide height on slide {}".format(slide_index))
+        for first_index, first in enumerate(shapes):
+            for second in shapes[first_index + 1:]:
+                overlap_width = min(
+                    first.left + first.width, second.left + second.width
+                ) - max(first.left, second.left)
+                overlap_height = min(
+                    first.top + first.height, second.top + second.height
+                ) - max(first.top, second.top)
+                if overlap_width > tolerance and overlap_height > tolerance:
+                    raise ValueError(
+                        "Shapes overlap on slide {}: {} and {}".format(
+                            slide_index, first.name, second.name
+                        )
+                    )
