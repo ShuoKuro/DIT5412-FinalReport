@@ -6,7 +6,7 @@ from phishing_url.final_validate import validate_final_delivery
 
 def main() -> int:
     try:
-        report = validate_final_delivery(".")
+        report = validate_final_delivery(".", render_previews=False)
     except Exception as error:
         print(json.dumps({"status": "FAIL", "error": str(error)}, indent=2))
         return 1

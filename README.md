@@ -112,7 +112,8 @@ python build_final_delivery.py
 
 - `Phishing_URL_Detection_Final_Report.ipynb`：依序執行三個既有 pipeline，展示真實表格與圖片，並驗證凍結雜湊、指標及 Markdown 英文字數。
 - `Final_Report.pdf`：由完整執行後的 Notebook 產生，在每個儲存格的輸出前呈現 Python 程式碼，並保留學術說明、17 個編號表格與圖片。
-- `Presentation.pptx`：18 張投影片，涵蓋四種演算法、UCI 資料來源、關鍵發現、雙特徵集取捨、兩階段建議與限制。
+- `Presentation.pptx`：19 張投影片，涵蓋四種演算法、UCI 資料來源、關鍵發現、雙特徵集取捨、兩階段建議與限制。
+- `Speaker_Notes.md`：19 張投影片的簡單英語講稿、18 分鐘 pacing、四人交棒建議與 Q&A 摘要。
 - `artifacts/final_delivery/frozen_reference.json`：真實資料與結果的凍結基準。
 - `artifacts/final_delivery/execution_report.json`：nbconvert 執行時間、錯誤數與 Markdown 字數。
 - `artifacts/final_delivery/validation_report.json`：PDF 頁數與邊界、PPTX 張數與結構、Notebook 零錯誤等驗收結果。
