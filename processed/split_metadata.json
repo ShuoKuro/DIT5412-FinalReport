@@ -1,0 +1,96 @@
+{
+  "random_seed": 42,
+  "sampling_method": "stratified_train_test_split",
+  "sample_rows": 30000,
+  "test_fraction": 0.2,
+  "train_rows": 24000,
+  "test_rows": 6000,
+  "stratified": true,
+  "stratification_column": "label",
+  "label_column": "is_phishing",
+  "raw_label_column": "label",
+  "positive_class": "is_phishing = 1 (raw label = 0)",
+  "raw_label_meanings": {
+    "0": "Phishing",
+    "1": "Legitimate"
+  },
+  "target_label_meanings": {
+    "0": "Legitimate",
+    "1": "Phishing"
+  },
+  "source_row_id_meaning": "Zero-based row position in the original CSV before deduplication.",
+  "label_distribution": {
+    "sample": {
+      "0": {
+        "count": 17157,
+        "percentage": 57.19
+      },
+      "1": {
+        "count": 12843,
+        "percentage": 42.809999999999995
+      }
+    },
+    "train": {
+      "0": {
+        "count": 13726,
+        "percentage": 57.19166666666666
+      },
+      "1": {
+        "count": 10274,
+        "percentage": 42.80833333333333
+      }
+    },
+    "test": {
+      "0": {
+        "count": 3431,
+        "percentage": 57.18333333333333
+      },
+      "1": {
+        "count": 2569,
+        "percentage": 42.81666666666666
+      }
+    }
+  },
+  "scaling_applied": false,
+  "scaler_interface": "Fit a new scaler on train[full_features] only during modeling; transform test afterward.",
+  "raw_label_distribution": {
+    "sample": {
+      "0": {
+        "count": 12843,
+        "percentage": 42.809999999999995
+      },
+      "1": {
+        "count": 17157,
+        "percentage": 57.19
+      }
+    },
+    "train": {
+      "0": {
+        "count": 10274,
+        "percentage": 42.80833333333333
+      },
+      "1": {
+        "count": 13726,
+        "percentage": 57.19166666666666
+      }
+    },
+    "test": {
+      "0": {
+        "count": 2569,
+        "percentage": 42.81666666666666
+      },
+      "1": {
+        "count": 3431,
+        "percentage": 57.18333333333333
+      }
+    }
+  },
+  "rows_before_deduplication": 235795,
+  "fully_duplicate_rows_removed": 0,
+  "rows_after_deduplication": 235795,
+  "source_path": "/Users/shuokuro/Documents/Github/DIT5412-FinalReport/data/phiusiil.zip",
+  "archive_member": "PhiUSIIL_Phishing_URL_Dataset.csv",
+  "dataset_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "full_feature_count": 50,
+  "url_only_feature_count": 22
+}

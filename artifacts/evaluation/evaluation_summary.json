@@ -1,0 +1,156 @@
+{
+  "dataset_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "positive_class": "is_phishing = 1 (raw label = 0); legitimate = 0",
+  "best_by_f1": {
+    "feature_set": "url_only_features",
+    "model": "nonlinear_svm_rbf",
+    "f1": 0.9996105919003115,
+    "roc_auc": 1.0,
+    "fn": 2,
+    "fp": 0
+  },
+  "best_by_roc_auc": {
+    "feature_set": "url_only_features",
+    "model": "nonlinear_svm_rbf",
+    "roc_auc": 1.0,
+    "f1": 0.9996105919003115,
+    "fn": 2,
+    "fp": 0
+  },
+  "linear_regression_out_of_range": [
+    {
+      "feature_set": "full_features",
+      "test_rows": 6000,
+      "below_0_count": 1528,
+      "below_0_percentage": 25.466666666666665,
+      "above_1_count": 888,
+      "above_1_percentage": 14.799999999999999,
+      "outside_0_1_count": 2416,
+      "outside_0_1_percentage": 40.266666666666666,
+      "prediction_min": -0.5590665466812949,
+      "prediction_max": 1.8369274994651792,
+      "prediction_mean": 0.4286415578603488,
+      "prediction_std": 0.4799092558558496,
+      "classification_threshold": 0.5
+    },
+    {
+      "feature_set": "url_only_features",
+      "test_rows": 6000,
+      "below_0_count": 270,
+      "below_0_percentage": 4.5,
+      "above_1_count": 858,
+      "above_1_percentage": 14.299999999999999,
+      "outside_0_1_count": 1128,
+      "outside_0_1_percentage": 18.8,
+      "prediction_min": -2.5925097793279717,
+      "prediction_max": 2.3007733938848607,
+      "prediction_mean": 0.4298329159950814,
+      "prediction_std": 0.4730681908371696,
+      "classification_threshold": 0.5
+    }
+  ],
+  "feature_set_tradeoffs": [
+    {
+      "model": "linear_regression",
+      "metric": "f1",
+      "full_features": 0.9982452719828426,
+      "url_only_features": 0.9921537857983523,
+      "delta_full_minus_url_only": 0.006091486184490291,
+      "direction": "higher_is_better"
+    },
+    {
+      "model": "linear_regression",
+      "metric": "roc_auc",
+      "full_features": 0.9995883932804636,
+      "url_only_features": 0.999221260054328,
+      "delta_full_minus_url_only": 0.0003671332261355742,
+      "direction": "higher_is_better"
+    },
+    {
+      "model": "linear_regression",
+      "metric": "fp",
+      "full_features": 0.0,
+      "url_only_features": 0.0,
+      "delta_full_minus_url_only": 0.0,
+      "direction": "lower_is_better"
+    },
+    {
+      "model": "linear_regression",
+      "metric": "fn",
+      "full_features": 9.0,
+      "url_only_features": 40.0,
+      "delta_full_minus_url_only": -31.0,
+      "direction": "lower_is_better"
+    },
+    {
+      "model": "logistic_regression",
+      "metric": "f1",
+      "full_features": 0.9994157740993184,
+      "url_only_features": 0.9992208804051422,
+      "delta_full_minus_url_only": 0.00019489369417613478,
+      "direction": "higher_is_better"
+    },
+    {
+      "model": "logistic_regression",
+      "metric": "roc_auc",
+      "full_features": 0.9999998865472106,
+      "url_only_features": 0.9999996596416321,
+      "delta_full_minus_url_only": 2.269055785486529e-07,
+      "direction": "higher_is_better"
+    },
+    {
+      "model": "logistic_regression",
+      "metric": "fp",
+      "full_features": 0.0,
+      "url_only_features": 0.0,
+      "delta_full_minus_url_only": 0.0,
+      "direction": "lower_is_better"
+    },
+    {
+      "model": "logistic_regression",
+      "metric": "fn",
+      "full_features": 3.0,
+      "url_only_features": 4.0,
+      "delta_full_minus_url_only": -1.0,
+      "direction": "lower_is_better"
+    },
+    {
+      "model": "nonlinear_svm_rbf",
+      "metric": "f1",
+      "full_features": 0.9992208804051422,
+      "url_only_features": 0.9996105919003115,
+      "delta_full_minus_url_only": -0.00038971149516930925,
+      "direction": "higher_is_better"
+    },
+    {
+      "model": "nonlinear_svm_rbf",
+      "metric": "roc_auc",
+      "full_features": 0.9999984116609499,
+      "url_only_features": 1.0,
+      "delta_full_minus_url_only": -1.5883390500626149e-06,
+      "direction": "higher_is_better"
+    },
+    {
+      "model": "nonlinear_svm_rbf",
+      "metric": "fp",
+      "full_features": 0.0,
+      "url_only_features": 0.0,
+      "delta_full_minus_url_only": 0.0,
+      "direction": "lower_is_better"
+    },
+    {
+      "model": "nonlinear_svm_rbf",
+      "metric": "fn",
+      "full_features": 4.0,
+      "url_only_features": 2.0,
+      "delta_full_minus_url_only": 2.0,
+      "direction": "lower_is_better"
+    }
+  ],
+  "interpretation_notes": [
+    "Linear regression predictions are unbounded scores, not probabilities; threshold is 0.5.",
+    "Logistic coefficients are on median-imputed, train-standardized features; positive values increase phishing log-odds.",
+    "RBF SVM ROC-AUC uses decision scores without probability calibration.",
+    "FN means missed phishing; FP means legitimate sites incorrectly classified as phishing."
+  ]
+}

@@ -1,0 +1,7 @@
+feature_set,model,test_rows,tn,fp,fn,tp
+full_features,linear_regression,6000,3431,0,9,2560
+full_features,logistic_regression,6000,3431,0,3,2566
+full_features,nonlinear_svm_rbf,6000,3431,0,4,2565
+url_only_features,linear_regression,6000,3431,0,40,2529
+url_only_features,logistic_regression,6000,3431,0,4,2565
+url_only_features,nonlinear_svm_rbf,6000,3431,0,2,2567
